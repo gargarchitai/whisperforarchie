@@ -1,0 +1,23 @@
+# Xcode / generated project
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+.build/
+build/
+*.xcuserstate
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# macOS
+.DS_Store
+
+# Downloaded ML models (these are large; download with scripts/download-model.sh)
+models/
+*.bin
+*.gguf
+
+# Misc
+*.log

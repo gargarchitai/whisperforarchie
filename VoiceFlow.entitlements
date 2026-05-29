@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+      The App Sandbox is intentionally DISABLED.
+
+      VoiceFlow needs to:
+        * register a system-wide global hotkey,
+        * read the active app via the Accessibility API, and
+        * synthesize a paste keystroke (CGEvent) into other applications.
+
+      None of those are possible inside the App Sandbox, so we keep it off.
+      This means the app cannot be distributed on the Mac App Store, but it
+      can be notarized and distributed directly (or just run locally).
+    -->
+    <key>com.apple.security.app-sandbox</key>
+    <false/>
+
+    <!-- Microphone access for recording your voice. -->
+    <key>com.apple.security.device.audio-input</key>
+    <true/>
+</dict>
+</plist>

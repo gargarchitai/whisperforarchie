@@ -1,0 +1,53 @@
+# XcodeGen configuration.
+#
+# This file lets us generate a fully-formed Xcode project (with the correct
+# Info.plist keys, entitlements, deployment target and Swift Package
+# dependencies) WITHOUT having to hand-edit the fragile .xcodeproj/pbxproj.
+#
+# One-time setup on your Mac:
+#   brew install xcodegen
+#   xcodegen generate          # creates VoiceFlow.xcodeproj
+#   open VoiceFlow.xcodeproj   # build & run in Xcode (Cmd-R)
+#
+name: VoiceFlow
+
+options:
+  bundleIdPrefix: com.voiceflow
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+# Remote Swift Package dependency: whisper.cpp gives us the offline,
+# on-device speech-to-text engine (Metal-accelerated on Apple Silicon).
+packages:
+  whisper:
+    url: https://github.com/ggerganov/whisper.cpp
+    from: "1.7.1"
+
+targets:
+  VoiceFlow:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+    dependencies:
+      - package: whisper
+        product: whisper
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.voiceflow.app
+        PRODUCT_NAME: VoiceFlow
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        GENERATE_INFOPLIST_FILE: YES
+        # LSUIElement = YES -> runs as a menu-bar "agent" with no Dock icon.
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "VoiceFlow needs microphone access to transcribe your speech into text."
+        # Accessibility + global event posting require the App Sandbox to be OFF.
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: VoiceFlow.entitlements
+        CODE_SIGN_STYLE: Automatic
+        # Set this to your Apple Developer Team ID if you want to run signed.
+        # DEVELOPMENT_TEAM: XXXXXXXXXX
